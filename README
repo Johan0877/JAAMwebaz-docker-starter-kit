@@ -1,0 +1,8 @@
+Presentation du projet : Escape Game géographique, l'objectif est de retrouver l'animal correspondant a sa ville.
+Objets : La chouette, Le Sanglier, La Chameau, Le poulet, Le Chamois, La Graoully
+
+# Principe du jeu
+1 : Le joueur démarre avec (le 1er objet) visible sur la carte
+2 : Il trouve la ville correspondante en zoomant
+3 : Une fois la ville trouvée, répondre à l'énigme afin de débloquer le prochain objet
+4 : Répéter ce processus jusqu'à l'objet final
