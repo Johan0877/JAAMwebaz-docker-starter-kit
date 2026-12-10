@@ -28,6 +28,17 @@ Flight::route('/test-db', function () {
     Flight::json($results);
 });
 
+Flight::route('GET /api/objets', function () {
+    $pdo = new PDO('pgsql:host=db;port=5432;dbname=mydb', 'postgres', 'postgres');
+    $rows = $pdo->query("
+        SELECT id, nom, ST_X(geom) AS lon, ST_Y(geom) AS lat, min_zoom, type,
+               icone_url, icone_largeur, icone_hauteur, icone_ancre_x, icone_ancre_y
+        FROM objet
+        WHERE depart
+    ")->fetchAll(PDO::FETCH_ASSOC);
+    Flight::json($rows);
+});
+
 Flight::start();
 
 ?>
