@@ -34,18 +34,21 @@ CREATE TABLE score (
 -- Données (lon, lat)
 INSERT INTO objet (id, nom, geom, min_zoom, depart, type, icone_url, code, indice, id_objet_requis, id_objet_libere) VALUES
 -- 1) Trésor caché : le poulet de Bresse (Bourg-en-Bresse)
-(1, 'Le Poulet',   ST_SetSRID(ST_MakePoint(5.2258, 46.2052), 4326), 6, true,  'recuperable',  'JAAMwebaz-docker-starter-kit/apache-php/src/Images/poulet.jpg',    NULL,   NULL, NULL, NULL),
+(1, 'Le Poulet',   ST_SetSRID(ST_MakePoint(5.2258, 46.2052), 4326), 13, true,  'recuperable',  '/Images/poulet.jpg',    NULL,   NULL, NULL, NULL),
 -- 2) Trésor volé par le sanglier des Ardennes (Sedan), qui envoie vers l'animal du désert
-(2, 'Le Sanglier', ST_SetSRID(ST_MakePoint(4.9400, 49.7010), 4326), 6, true,  'bloque_objet', 'JAAMwebaz-docker-starter-kit/apache-php/src/Images/sanglier.jpg',  NULL,   'Il se méfie de ceux qui n''ont rien à lui offrir... Le trésor est parti dans le sud, entre les mains d''un animal emblématique du désert.', 1, 4),
+(2, 'Le Sanglier', ST_SetSRID(ST_MakePoint(4.9400, 49.7010), 4326), 13, true,  'bloque_objet', '/Images/sanglier.jpg',  NULL,   'Il se méfie de ceux qui n''ont rien à lui offrir... Le trésor est parti dans le sud, entre les mains d''un animal emblématique du désert.', 1, 4),
 -- 3) Crocodile (Nîmes) : donne le code pour Béziers, mais veut d'abord un merlu de Lorient
-(3, 'Le Crocodile',ST_SetSRID(ST_MakePoint(4.3601, 43.8367), 4326), 6, true,  'bloque_objet', 'JAAMwebaz-docker-starter-kit/apache-php/src/Images/crocodile.jpg', '4217', 'Je connais le code qui ouvre la porte de Béziers, mais j''ai d''abord une petite faim : rapporte-moi un merlu de Bretagne.', 7, NULL),
+(3, 'Le Crocodile',ST_SetSRID(ST_MakePoint(4.3601, 43.8367), 4326), 13, true,  'bloque_objet', '/Images/crocodile.jpg', '4217', 'Je connais le code qui ouvre la porte de Béziers, mais j''ai d''abord une petite faim : rapporte-moi un merlu de Bretagne.', 7, NULL),
 -- 4) Chameau (Béziers) : une bête féroce, emblème d'une marque de voitures, lui a volé le trésor
-(4, 'Le Chameau',  ST_SetSRID(ST_MakePoint(3.2158, 43.3442), 4326), 6, false, 'bloque_code',  'JAAMwebaz-docker-starter-kit/apache-php/src/Images/chameau.jpg',  NULL,   'Une bête féroce, emblème d''une marque de voitures, m''a volé le trésor... Mais je ne dirai rien sans le code. Cherche-le du côté de Nîmes.', 3, 6),
+(4, 'Le Chameau',  ST_SetSRID(ST_MakePoint(3.2158, 43.3442), 4326), 13, false, 'bloque_code',  '/Images/chameau.jpg',  NULL,   'Une bête féroce, emblème d''une marque de voitures, m''a volé le trésor... Mais je ne dirai rien sans le code. Cherche-le du côté de Nîmes.', 3, 6),
 -- 5) Graoully (Metz) : a piqué les clés de voiture du lion
-(5, 'Le Graoully', ST_SetSRID(ST_MakePoint(6.1757, 49.1193), 4326), 6, true,  'recuperable',  'JAAMwebaz-docker-starter-kit/apache-php/src/Images/graoully.jpg',  NULL,   'J''ai piqué les clés de voiture du lion...', NULL, NULL),
+(5, 'Le Graoully', ST_SetSRID(ST_MakePoint(6.1757, 49.1193), 4326), 13, true,  'recuperable',  '/Images/graoully.jpg',  NULL,   'J''ai piqué les clés de voiture du lion...', NULL, NULL),
 -- 6) Lion (Belfort) : donne le trésor
-(6, 'Le Lion',     ST_SetSRID(ST_MakePoint(6.8628, 47.6379), 4326), 6, false, 'final',        'JAAMwebaz-docker-starter-kit/apache-php/src/Images/lion.jpg',      NULL,   'Sans mes clés de voiture, pas de trésor !', 5, NULL),
+(6, 'Le Lion',     ST_SetSRID(ST_MakePoint(6.8628, 47.6379), 4326), 13, false, 'final',        '/Images/lion.jpg',      NULL,   'Sans mes clés de voiture, pas de trésor !', 5, NULL),
 -- Objet à rapporter au crocodile : le merlu de Lorient
-(7, 'Le Merlu',    ST_SetSRID(ST_MakePoint(-3.3702, 47.7482), 4326),6, true,  'recuperable',  'JAAMwebaz-docker-starter-kit/apache-php/src/Images/merlu.webp',     NULL,   NULL, NULL, NULL);
+(7, 'Le Merlu',    ST_SetSRID(ST_MakePoint(-3.3702, 47.7482), 4326),13, true,  'recuperable',  '/Images/merlu.webp',     NULL,   NULL, NULL, NULL);
 
 SELECT setval('objet_id_seq', (SELECT MAX(id) FROM objet));
+
+UPDATE objet
+SET icone_url = '/Images/' || regexp_replace(icone_url, '^.*/', '');
