@@ -15,6 +15,11 @@
   <div id="app">
     <header>
       <h1>Le Royaume des Bêtes Féroces</h1>
+
+      <label class="triche">
+        <input type="checkbox" v-model="triche" autocomplete="off"> Tricher
+      </label>
+
       <div class="inventaire" aria-label="Inventaire">
         <div v-for="n in nbCases" :key="n" class="case" :class="{ pleine: inventaire[n - 1] }">
           <img v-if="inventaire[n - 1]" :src="inventaire[n - 1].icone.url" :alt="inventaire[n - 1].nom">

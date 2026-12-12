@@ -6,8 +6,19 @@ createApp({
       inventaire: [],
       nbCases: 6,
       zoom: 0,
-      marqueurs: []
+      marqueurs: [],
+      triche: false
     };
+  },
+
+  watch: {
+    triche(actif) {
+      if (actif) {
+        this.heatmapLayer.addTo(this.map);
+      } else {
+        this.map.removeLayer(this.heatmapLayer);
+      }
+    }
   },
 
   mounted() {
@@ -23,6 +34,13 @@ createApp({
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(this.map);
+
+    this.heatmapLayer = L.tileLayer.wms('http://localhost:8080/geoserver/escape/wms', {
+  layers: 'escape:objet',
+  format: 'image/png',
+  transparent: true,
+  tileSize: 1024
+});
 
     this.zoom = this.map.getZoom();
     this.map.on('zoomend', () => {
