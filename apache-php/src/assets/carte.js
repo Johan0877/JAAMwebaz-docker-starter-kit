@@ -67,17 +67,30 @@ createApp({
   },
 
   methods: {
+
+
+    estDansInventaire(o) {
+    return this.inventaire.some(i => i.id === o.id);
+  },
+
     majMarqueurs() {
-      this.marqueurs.forEach(({ o, m }) => {
-        if (this.zoom >= o.min_zoom) m.addTo(this.map);
-        else m.remove();
+    this.marqueurs.forEach(({ o, m }) => {
+      const visible = this.zoom >= o.min_zoom && !this.estDansInventaire(o);
+      if (visible) m.addTo(this.map);
+      else m.remove();
       });
     },
     clicObjet(o) {
-      if (o.type === 'recuperable') {
-        this.inventaire.push({ nom: o.nom, icone: { url: o.icone_url } });
-      } else {
-        alert('À venir : énigme de ' + o.nom);
+    if (o.type === 'recuperable') {
+      if (this.estDansInventaire(o)) return;                 
+      if (this.inventaire.length >= this.nbCases) {         
+        alert('Votre inventaire est plein.');
+        return;
+      }
+      this.inventaire.push({ id: o.id, nom: o.nom, icone: { url: o.icone_url } });
+      this.majMarqueurs();                                   
+    } else {
+      alert('À venir : énigme de ' + o.nom);
       }
     }
   }
