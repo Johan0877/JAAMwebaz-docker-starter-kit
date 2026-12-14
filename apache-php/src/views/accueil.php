@@ -4,88 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Royaume des Bêtes Féroces</title>
-  <meta name="description" content="Un escape game géographique : traverse la France, rassemble des objets, déchiffre les indices et retrouve le trésor.">
-
+  <meta name="description" content="Six bêtes se cachent en France. Retrouve-les une à une jusqu'au trésor.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/accueil.css">
 </head>
 <body>
-  <main>
-    <section class="hero">
-      <div class="hero-texte">
+  <main class="page">
+
+    <header class="hero">
+      <div class="panneau brun">
+        <svg class="picto" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4C20 4 11 13 11 24c0 15 21 36 21 36s21-21 21-36C53 13 44 4 32 4Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="32" cy="24" r="7" fill="currentColor"/>
+        </svg>
         <h1>Le Royaume des Bêtes Féroces</h1>
-        <p class="accroche">
-          Un trésor a disparu. Chaque bête de France croit savoir qui l'a pris,
-          et aucune ne parlera sans contrepartie.
-        </p>
-        <a class="bouton" href="/carte">Commencer l'aventure</a>
-        <p class="note">Sur ordinateur, avec une souris, c'est plus confortable.</p>
       </div>
 
-      <figure class="hero-carte">
-        <svg viewBox="0 0 660 600" role="img" aria-label="Carte au trésor : sept points reliés par un chemin pointillé à travers la France">
-          <defs>
-            <mask id="trace" maskUnits="userSpaceOnUse" x="0" y="0" width="660" height="600">
-              <path class="trace-masque" pathLength="1"
-                    d="M35 202 L492 46 L560 92 L598 211 L507 326 L460 515 L397 554"/>
-            </mask>
-          </defs>
+      <p class="accroche">
+        Six bêtes se cachent quelque part en France. Chacune garde un indice
+        qui t'envoie vers la suivante, jusqu'au trésor gardé par le roi de la savane.
+      </p>
 
-          <path class="chemin" mask="url(#trace)"
-                d="M35 202 L492 46 L560 92 L598 211 L507 326 L460 515 L397 554"/>
+      <a class="bouton" href="/carte">Partir à l'aventure</a>
+    </header>
 
-          <g class="points">
-            <circle cx="35"  cy="202" r="9"/>
-            <circle cx="492" cy="46"  r="9"/>
-            <circle cx="560" cy="92"  r="9"/>
-            <circle cx="598" cy="211" r="9"/>
-            <circle cx="507" cy="326" r="9"/>
-            <circle cx="460" cy="515" r="9"/>
-            <circle cx="397" cy="554" r="9"/>
-          </g>
-        </svg>
-      </figure>
-    </section>
+    <div class="route" role="presentation"></div>
 
     <section class="regles" aria-labelledby="titre-regles">
-      <h2 id="titre-regles">Les règles du jeu</h2>
-      <ol>
-        <li>
-          <h3>Explore la carte</h3>
-          <p>Zoome sur la France : les créatures n'apparaissent qu'à partir d'un certain niveau de zoom.</p>
-        </li>
-        <li>
-          <h3>Remplis ton inventaire</h3>
-          <p>Ramasse les objets utiles. Tu as six cases, pas une de plus.</p>
-        </li>
-        <li>
-          <h3>Écoute les indices</h3>
-          <p>Certaines bêtes veulent un objet précis, d'autres un code. À toi de trouver où chercher.</p>
-        </li>
-        <li>
-          <h3>Retrouve le trésor</h3>
-          <p>Une seule créature le détient vraiment. Il faudra arriver jusqu'à elle avec le bon objet.</p>
-        </li>
-      </ol>
+      <h2 id="titre-regles">Comment jouer</h2>
+
+      <div class="fleche f1">
+        <h3>Explore la carte</h3>
+        <p>Les bêtes sont posées sur la carte de France. La première se trouve dans une ville réputée pour sa production de volaille.</p>
+      </div>
+      <div class="fleche f2">
+        <h3>Déchiffre l'indice</h3>
+        <p>Chaque bête a quelque chose à dire. Certaines veulent d'abord un code.</p>
+      </div>
+      <div class="fleche f3">
+        <h3>Suis la piste</h3>
+        <p>L'indice désigne la ville suivante. Le dernier mène au trésor.</p>
+      </div>
     </section>
 
-    <section class="bestiaire" aria-labelledby="titre-bestiaire">
-      <h2 id="titre-bestiaire">Les bêtes que tu croiseras</h2>
-      <ul>
-        <li><img src="/Images/poulet.jpg"    alt="Le Poulet"    loading="lazy"></li>
-        <li><img src="/Images/sanglier.jpg"  alt="Le Sanglier"  loading="lazy"></li>
-        <li><img src="/Images/crocodile.jpg" alt="Le Crocodile" loading="lazy"></li>
-        <li><img src="/Images/chameau.jpg"   alt="Le Chameau"   loading="lazy"></li>
-        <li><img src="/Images/graoully.jpg"  alt="Le Graoully"  loading="lazy"></li>
-        <li><img src="/Images/merlu.webp"    alt="Le Merlu"     loading="lazy"></li>
-        <li><img src="/Images/lion.jpg"      alt="Le Lion"      loading="lazy"></li>
-      </ul>
-      <a class="bouton" href="/carte">Partir à la recherche du trésor</a>
-    </section>
+    <aside class="deviation">
+      <h2>Bloqué ?</h2>
+      <p>
+        Sur la carte, coche « Tricher » pour afficher la chaleur des bêtes autour
+        de toi. Ça aide, mais ça reste de la triche.
+      </p>
+    </aside>
+
+    <footer class="pied">
+      <p>Projet de cours ING2, Webmapping, Johan Amiel - Aubin Michon</p>
+    </footer>
+
   </main>
-
-  <footer>Projet d'escape game géographique · ING2 Géodata</footer>
 </body>
 </html>
