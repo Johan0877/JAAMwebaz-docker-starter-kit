@@ -33,7 +33,7 @@ Flight::route('GET /api/objets', function () {
         SELECT id, nom, ST_Y(geom) AS lat, ST_X(geom) AS lon, min_zoom, depart, type,
         icone_url, icone_largeur, icone_hauteur, icone_ancre_x, icone_ancre_y,
         code, indice, id_objet_requis, id_objet_libere, code, indice, enigme, id_objet_requis, id_objet_libere
-        FROM objet
+        FROM escape.objet
         ORDER BY id;
     ")->fetchAll(PDO::FETCH_ASSOC);
     Flight::json($rows);
@@ -47,7 +47,7 @@ Flight::route('GET /api/scores', function () {
 
         $rows = $pdo->query("
             SELECT id, pseudo, temps_secondes AS temps
-            FROM scores
+            FROM escape.scores
             ORDER BY temps_secondes ASC, id ASC
             LIMIT 20
         ")->fetchAll(PDO::FETCH_ASSOC);
@@ -78,7 +78,7 @@ Flight::route('POST /api/scores', function () {
         }
 
         $stmt = $pdo->prepare("
-            INSERT INTO scores (pseudo, temps_secondes)
+            INSERT INTO escape.scores (pseudo, temps_secondes)
             VALUES (:pseudo, :temps)
             RETURNING id, pseudo, temps_secondes AS temps
         ");
