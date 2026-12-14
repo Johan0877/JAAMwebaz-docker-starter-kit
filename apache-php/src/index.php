@@ -31,10 +31,11 @@ Flight::route('/test-db', function () {
 Flight::route('GET /api/objets', function () {
     $pdo = new PDO('pgsql:host=db;port=5432;dbname=mydb', 'postgres', 'postgres');
     $rows = $pdo->query("
-        SELECT id, nom, ST_X(geom) AS lon, ST_Y(geom) AS lat, min_zoom, type,
-               icone_url, icone_largeur, icone_hauteur, icone_ancre_x, icone_ancre_y
+        SELECT id, nom, ST_Y(geom) AS lat, ST_X(geom) AS lon, min_zoom, depart, type,
+        icone_url, icone_largeur, icone_hauteur, icone_ancre_x, icone_ancre_y,
+        code, indice, id_objet_requis, id_objet_libere
         FROM objet
-        WHERE depart
+        ORDER BY id;
     ")->fetchAll(PDO::FETCH_ASSOC);
     Flight::json($rows);
 });

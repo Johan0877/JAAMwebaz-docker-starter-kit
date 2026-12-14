@@ -7,7 +7,9 @@ createApp({
       nbCases: 6,
       zoom: 0,
       marqueurs: [],
-      triche: false
+      triche : false,
+      debloques : [],
+      resolus : [],
     };
   },
 
@@ -60,38 +62,100 @@ createApp({
             })
           });
           m.on('click', () => this.clicObjet(o));
-          return { o, m };
+          return Vue.markRaw({ o, m });
         });
         this.majMarqueurs();
       });
   },
 
   methods: {
+    
+    objetParId(id) {
+    const trouve = this.marqueurs.find(({ o }) => o.id === id);
+    return trouve ? trouve.o : null;
+  },
 
 
-    estDansInventaire(o) {
-    return this.inventaire.some(i => i.id === o.id);
+    estDansInventaire(id) {
+    return this.inventaire.some(i => i.id === id);
+  },
+
+    estVisible(o) {
+    if (!o.depart && !this.debloques.includes(o.id)) return false;  
+    if (o.type === 'recuperable' && this.estDansInventaire(o.id)) return false; 
+    return true;
   },
 
     majMarqueurs() {
     this.marqueurs.forEach(({ o, m }) => {
-      const visible = this.zoom >= o.min_zoom && !this.estDansInventaire(o);
-      if (visible) m.addTo(this.map);
+      if (this.zoom >= o.min_zoom && this.estVisible(o)) m.addTo(this.map);
       else m.remove();
-      });
-    },
-    clicObjet(o) {
-    if (o.type === 'recuperable') {
-      if (this.estDansInventaire(o)) return;                 
-      if (this.inventaire.length >= this.nbCases) {         
-        alert('Votre inventaire est plein.');
-        return;
+    });
+  },
+
+
+    debloquer(id) {
+    if (id && !this.debloques.includes(id)) {
+      this.debloques.push(id);
+      this.majMarqueurs();
+    }
+  },
+
+  clicObjet(o) {
+    switch (o.type) {
+      case 'recuperable':
+        if (this.estDansInventaire(o.id)) return;
+        if (this.inventaire.length >= this.nbCases) {
+          alert('Votre inventaire est plein.');
+          return;
+        }
+        this.inventaire.push({ id: o.id, nom: o.nom, icone: { url: o.icone_url } });
+        this.majMarqueurs();
+        break;
+
+      case 'bloque_objet':
+        if (this.resolus.includes(o.id)) {
+          alert(o.code ? o.nom + ' : le code est ' + o.code : o.nom + ' : déjà résolu.');
+          return;
+        }
+        if (!this.estDansInventaire(o.id_objet_requis)) {
+          alert(o.nom + ' : ' + o.indice);
+          return;
+        }
+        this.resolus.push(o.id);
+        if (o.code) alert(o.nom + ' : merci ! Le code est ' + o.code);
+        else alert(o.nom + ' : merci ! Un nouveau lieu est révélé.');
+        this.debloquer(o.id_objet_libere);
+        break;
+
+      case 'bloque_code': {
+        if (this.resolus.includes(o.id)) {
+          alert(o.nom + ' : déjà résolu.');
+          return;
+        }
+        const source = this.objetParId(o.id_objet_requis);
+        const saisie = prompt(o.nom + ' : ' + o.indice + '\n\nCode à 4 chiffres :');
+        if (saisie === null) return;                      // annulé
+        if (source && saisie.trim() === source.code) {
+          this.resolus.push(o.id);
+          alert('Code correct ! Un nouveau lieu est révélé.');
+          this.debloquer(o.id_objet_libere);
+        } else {
+          alert('Code incorrect.');
+        }
+        break;
       }
-      this.inventaire.push({ id: o.id, nom: o.nom, icone: { url: o.icone_url } });
-      this.majMarqueurs();                                   
-    } else {
-      alert('À venir : énigme de ' + o.nom);
-      }
+
+      case 'final':
+        if (this.estDansInventaire(o.id_objet_requis)) {
+          alert('Bravo, vous avez trouvé le trésor !');
+        } else {
+          alert(o.nom + ' : ' + o.indice);
+        }
+        break;
     }
   }
+}
+
+    
 }).mount('#app');
